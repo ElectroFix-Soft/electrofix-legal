@@ -26,6 +26,13 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 th{font-weight:600}
 td:first-child{min-width:150px}
 article+article{border-top:2px solid var(--line);margin-top:64px;padding-top:8px}
+@media (max-width:600px){
+.rows table,.rows tbody,.rows tr,.rows td{display:block}
+.rows tr:first-child{display:none}
+.rows tr{padding:12px 0;border-bottom:1px solid var(--line)}
+.rows td{border:0;padding:0 0 6px}
+.rows td+td::before{content:attr(data-l) ": ";color:var(--soft)}
+}
 </style>
 </head>
 <body>
@@ -34,13 +41,14 @@ article+article{border-top:2px solid var(--line);margin-top:64px;padding-top:8px
 
 <article id="en" lang="en">
 <h1>Privacy Policy for DNS Autopilot</h1>
-<p class="meta">Android app by FMA ELECTROFIX S.R.L. Effective date: December 23, 2026.</p>
+<p class="meta">Android app by FMA ELECTROFIX S.R.L. Effective date: December 30, 2026.</p>
 
 <div class="short">
 <ul>
-<li>The app has no account, no ads, no analytics, no crash reporting and no server of its own. We never receive the names your phone looks up.</li>
+<li>The app has no account, no ads and no server of its own, and we do not track you. We never receive the names your phone looks up.</li>
 <li>To find a website, your phone has to ask a DNS provider for its address. The app sends that question, encrypted, to a public DNS provider.</li>
-<li>Everything else stays on your phone. You can turn the address history off or delete it at any time.</li>
+<li>The paid version, PRO, is bought through Google Play. The app contains two pieces by Google: the payment library and a check that the app was installed from Google Play. Both can send Google technical data about your phone. The app never gives them the names you look up (section 4).</li>
+<li>The rest stays on your phone. You can turn the address history off or delete it at any time.</li>
 </ul>
 </div>
 
@@ -48,16 +56,17 @@ article+article{border-top:2px solid var(--line);margin-top:64px;padding-top:8px
 <p>DNS Autopilot is developed by FMA ELECTROFIX S.R.L., a company registered in Romania (“we”). Our developer name on Google Play is ElectroFix. For any privacy question, write to <a href="mailto:bogdanvoda3aap27@gmail.com">bogdanvoda3aap27@gmail.com</a>.</p>
 
 <h2>2. Why the app uses a VPN connection</h2>
-<p>The app uses Android's VPN service so that your phone's DNS lookups (the names of the websites and services your phone looks for) pass through it. This lets it send them encrypted, choose a fast provider automatically, and block the names, apps and lists you select.</p>
-<p>Only DNS lookups go through the app. Web pages, messages, passwords and other content do not, and your IP address does not change. The apps you choose to bypass keep using your phone's regular DNS.</p>
+<p>The app uses Android's VPN service so that your phone's DNS lookups (the names of the websites and services your phone looks for) pass through it. This lets it send them encrypted, choose a fast provider automatically, and block the names, apps and lists you select. Without PRO, the number of names and apps you can block is limited, and lists work only with PRO.</p>
+<p>Only DNS lookups go through the app. Web pages, messages, passwords and other content do not, and the app neither hides nor changes your IP address. If you use another VPN, Android turns it off when you start this one, so sites see your real IP address again.</p>
+<p>The apps you choose to bypass keep using your phone's regular DNS. Some apps pick their network themselves, for example when you set up a smart bulb or a camera. Their lookups there do not go through DNS Autopilot: the app does not encrypt them and your blocks do not apply to them. Apps that use their own encrypted DNS do not go through it either. If you have set a server under “Private DNS” in Android settings, some lookups go to that server instead.</p>
 
 <h2>3. What leaves your phone, and who receives it</h2>
 <ul>
 <li><strong>Your lookups.</strong> Each one is sent to the DNS provider in use at that moment. If it does not answer, the same lookup is sent once to another provider in your list. Names you block are not sent.</li>
-<li><strong>Speed measurements.</strong> About every 2 minutes (you can change this), and when the network changes, the app asks every provider that is turned on for three fixed names: cloudflare.com, google.com and wikipedia.org. The provider in use is also checked about every 30 seconds.</li>
-<li><strong>A provider you add.</strong> The app looks up its address by asking one of the built-in providers for its name, then treats it like the others.</li>
+<li><strong>Speed measurements.</strong> While the VPN is on, the app asks every provider that is turned on for three well-known public names, such as wikipedia.org or un.org. It does this when it starts, about every 2 minutes (with PRO you can change this) and when the network or your provider list changes. The names come from a list of 30, the same on every phone, so they say nothing about you. The provider in use is checked more often: about every 30 seconds, and right after a lookup that gets no answer, sometimes together with others that are turned on.</li>
+<li><strong>A provider you add.</strong> The app looks up its address by asking one of the providers that are turned on for its name, then treats it like the others.</li>
 </ul>
-<p>With each request, the provider sees the name asked for, the time and your <strong>IP address</strong>. Because of the measurements, every provider that is turned on sees your IP address, even when it does not handle your lookups. The app does not send your name, an account, a phone identifier or which app made the lookup.</p>
+<p>With each request, the provider sees the name asked for and the type of lookup, the time, your <strong>IP address</strong>, and the name and version of the network library the app uses, the same for everyone. Because of the measurements, every provider that is turned on sees your IP address, even when it does not handle your lookups. The app does not add your name, an account, a phone identifier or which app made the lookup. If the address of a provider you added contains a personal code, that provider can recognize you by it.</p>
 <p>These providers are independent companies and organizations. They may process data outside your country, including outside the European Economic Area. What they keep, and for how long, is set by their own policies:</p>
 <div class="wrap"><table>
 <tr><th>Provider</th><th>Its privacy policy</th></tr>
@@ -67,52 +76,68 @@ article+article{border-top:2px solid var(--line);margin-top:64px;padding-top:8px
 <tr><td>Control D</td><td><a href="https://controld.com/privacy">controld.com/privacy</a></td></tr>
 <tr><td>A provider you add</td><td>The policy of the provider you chose</td></tr>
 </table></div>
-<p>You can turn off any provider in the app, as long as two stay on. A provider that is turned off is no longer asked anything. We do not sell your data and do not send it to anyone else.</p>
+<p>You can turn off any provider in the app, as long as two stay on. A provider that is turned off is no longer asked anything. We do not sell your data. Apart from these providers and Google (section 4), the app sends nothing to anyone by itself.</p>
 
-<h2>4. What is kept on your phone</h2>
-<p>This data is stored in the app's private storage. It leaves your phone only if you export it yourself.</p>
-<div class="wrap"><table>
-<tr><th>What</th><th>How long</th><th>How you delete it</th></tr>
-<tr><td><strong>Address history:</strong> the time, the name looked up, the app that asked, the result and the country of the answer. Only after you agree.</td><td>7 days</td><td>In Settings: clear it, or turn off “Keep address history”</td></tr>
-<tr><td><strong>Copy of your last export</strong> of that history</td><td>Up to 7 days, or until the next export</td><td>Together with the address history</td></tr>
-<tr><td><strong>Per-app counts:</strong> how many lookups each app made, failed or had blocked, and how long they took, without names. Only after you agree.</td><td>7 days</td><td>There is no separate button in the app; clear the app's data in Android settings</td></tr>
-<tr><td><strong>Your choices:</strong> blocked names (with the app you blocked them from), blocked and bypassed apps, lists, providers you added</td><td>Until you remove them</td><td>Each one, in the app</td></tr>
-<tr><td><strong>Measurements:</strong> the time, the type of network (Wi-Fi or mobile), the provider and the milliseconds</td><td>1, 3 or 7 days, as you choose</td><td>By choosing fewer days in Settings</td></tr>
-<tr><td><strong>Switch log:</strong> when and why the app changed provider</td><td>The last 20 to 500 entries, as you choose</td><td>By choosing fewer entries in Settings</td></tr>
-<tr><td><strong>Settings and provider scores</strong></td><td>Until you uninstall the app</td><td>Clear the app's data in Android settings</td></tr>
-</table></div>
-<p>The live list of lookups is kept only in memory while that screen is open, and never written to a file. Old data is deleted when the app runs, so if you stop using the app, it is deleted the next time the app starts. Uninstalling the app deletes everything. Android's cloud backup is turned off for this app.</p>
-
-<h2>5. Permissions</h2>
+<h2>4. Google Play: purchases, installation check and statistics</h2>
+<p>The app works without paying. PRO is optional and is bought through Google Play, as a subscription or as a one-time payment.</p>
 <ul>
-<li><strong>Internet and network state:</strong> to ask the DNS providers and to notice when the network changes.</li>
-<li><strong>VPN connection:</strong> explained in section 2. Android asks for your approval.</li>
-<li><strong>Foreground service and notifications:</strong> to keep working with the screen off and to show you that it is on.</li>
-<li><strong>Start with the phone:</strong> to turn back on if you had left it on.</li>
-<li><strong>List of installed apps:</strong> to show the name of the app next to each lookup and to let you choose apps to block or bypass. The list is not saved, apart from the apps you choose, and never leaves your phone.</li>
-<li><strong>Usage access (optional):</strong> to show how much traffic each app used. You grant it separately in Android settings; the app works without it.</li>
+<li><strong>The payment.</strong> Google Play handles it, under its own terms and its own <a href="https://policies.google.com/privacy">privacy policy</a>. The app never sees your card or other payment details.</li>
+<li><strong>What the app learns.</strong> It asks Google Play whether you have PRO, and whether a payment is pending or has failed: when you open the app or the PRO screen, when the VPN turns on and, if you have or had PRO, usually once a day (every hour while Google Play does not confirm it). After a purchase, it confirms to Google Play that it received it. It keeps only the answer about PRO, on your phone (section 5), and does not send it anywhere.</li>
+<li><strong>What Google's payment library sends.</strong> The library starts when you open the app and each time the VPN turns on, even if you never buy anything. It can send Google technical data about your phone and about how the library itself works: for example the phone model, the Android version, the type of network, the country, the language and the mobile operator. It keeps this technical data in a file of its own on your phone and can send it later too, even when the app is closed and the VPN is off. The app never gives it the names you look up.</li>
+<li><strong>Google's installation check.</strong> Google Play adds to the app a check that it was installed from Google Play. If it was not, you are asked to get it from there. The check runs on your phone and needs the internet from time to time. It can send Google technical data about your phone and about how the check itself works. The app never gives it the names you look up.</li>
+<li><strong>What we see about a purchase.</strong> Google Play shows us the order number, the product, the price, the date and the country, and for some countries also the region and the postal code. It does not show us your card. If you write to us about a purchase, we can find it by the order number or by the e-mail address of your Google account. We use this only for refunds, for answering you and for our accounting, and we keep it as long as accounting law requires.</li>
+<li><strong>Statistics.</strong> Google Play shows us totals, such as how many phones have the app. From phones whose owners allow it in Android, it may also show us statistics about crashes and freezes. The app itself does not collect or send any of these.</li>
 </ul>
 
-<h2>6. Security</h2>
+<h2>5. What is kept on your phone</h2>
+<p>This data is stored in the app's private storage and does not leave your phone unless you export it yourself (exporting the addresses, the chart and the log is part of PRO). If you use “Copy name”, that one name goes to your phone's clipboard, where your keyboard and the app you open next can read it.</p>
+<div class="wrap rows"><table>
+<tr><th>What</th><th>How long</th><th>How you delete it</th></tr>
+<tr><td><strong>Address history:</strong> the time, the name looked up, the type of lookup (for example, for an IPv4 or an IPv6 address), the app that asked, the result and the country of the answer. Lookups from your browser's private window are included too. Only after you agree.</td><td data-l="How long">7 days, then deleted one day at a time (with the VPN on, by the following day at the latest; with the VPN off, at the latest when you turn it back on). Without PRO, the counts and the addresses are shown only for today; the other days stay on your phone until they are deleted</td><td data-l="How you delete it">In Settings: clear it, or turn off “Keep address history”</td></tr>
+<tr><td><strong>Copy of your last export</strong> of that history</td><td data-l="How long">Up to 7 days, or until the next export</td><td data-l="How you delete it">Together with the address history</td></tr>
+<tr><td><strong>Per-app counts:</strong> how many lookups each app made, failed or had blocked, and how long they took, without names. Only after you agree.</td><td data-l="How long">7 days, then deleted one day at a time (with the VPN on, by the following day at the latest; with the VPN off, at the latest when you turn it back on). Without PRO, the counts and the addresses are shown only for today; the other days stay on your phone until they are deleted</td><td data-l="How you delete it">There is no separate button in the app; clear the app's data in Android settings</td></tr>
+<tr><td><strong>Your choices:</strong> blocked names (with the app you blocked them from), blocked and bypassed apps, all with the time you added them; lists, providers you added</td><td data-l="How long">Until you remove them</td><td data-l="How you delete it">Each one, in the app</td></tr>
+<tr><td><strong>Measurements:</strong> the time, the type of network (Wi-Fi or mobile), the provider and the milliseconds</td><td data-l="How long">1, 3 or 7 full days, as you choose (7 if you do not choose), plus today. Without PRO the chart shows up to 24 hours</td><td data-l="How you delete it">By choosing fewer days in Settings (the last full day and today stay), or by clearing the app's data in Android settings</td></tr>
+<tr><td><strong>Switch log:</strong> when and why the app changed provider, from which one to which one, and the gain in milliseconds</td><td data-l="How long">The last 20 entries; with PRO, up to 500, as you choose. If PRO ends, the app shows only the last 20; the others stay on your phone until you choose fewer in Settings</td><td data-l="How you delete it">By choosing fewer entries in Settings, if you keep more than 20 (the last 20 stay), or by clearing the app's data in Android settings</td></tr>
+<tr><td><strong>PRO:</strong> whether you have it, which plan, when you bought it, whether you cancelled it, when Google Play confirmed or refused it, what the app has already told you about it, and a short code computed from the purchase, from which the purchase itself cannot be found. No account, no receipt, no price. If you use an access code: a code computed from it, and when you typed it</td><td data-l="How long">Until you uninstall the app</td><td data-l="How you delete it">Clear the app's data in Android settings</td></tr>
+<tr><td><strong>Settings and provider scores</strong></td><td data-l="How long">Until you uninstall the app</td><td data-l="How you delete it">Clear the app's data in Android settings</td></tr>
+</table></div>
+<p>The live list of lookups is kept only in memory while that screen is open, and never written to a file. Old data is deleted while the app runs. If you stop using the app, the days past their limit are deleted later: from the address history and the counts the next time the app starts, and from the measurements the next time you turn the VPN on. Uninstalling the app deletes everything it keeps; files you exported stay where you saved or sent them. Android's cloud backup is turned off for this app, and its data does not move to a new phone.</p>
+
+<h2>6. Permissions</h2>
+<ul>
+<li><strong>Internet and network state:</strong> to ask the DNS providers and to notice when the network changes. Google's payment library and installation check use the internet too (section 4).</li>
+<li><strong>VPN connection:</strong> explained in section 2. Android asks for your approval.</li>
+<li><strong>Foreground service and notifications:</strong> to keep working with the screen off, to show you that it is on and to tell you when something needs your attention.</li>
+<li><strong>Start with the phone:</strong> to turn back on, if you had left it on, after the phone restarts or the app is updated. It can also turn itself back on if Android closes it.</li>
+<li><strong>List of installed apps:</strong> to show the name of the app next to each lookup and to let you choose apps to block or bypass. The list itself is not saved and never leaves your phone. The app keeps only the apps you choose, the app you blocked a name from and, after you agree, which app made each lookup (section 5). On Android 10 the phone often does not say which app made a lookup, so apps cannot be blocked and many lookups are recorded under the system.</li>
+<li><strong>Usage access (optional):</strong> to show how much traffic each app used. You grant it separately in Android settings; the app works without it. The figures are only shown on the screen: they are not saved and do not leave your phone.</li>
+<li><strong>Google Play:</strong> so that you can buy PRO, the app can find out whether you have it, and Google's check can ask whether the app was installed from there.</li>
+</ul>
+<p>The app does not ask for your location. Its license notes name a Google location library, because the payment library lists it, but that library's code is not in the app.</p>
+
+<h2>7. Security</h2>
 <p>All requests to DNS providers are sent over HTTPS. The app refuses provider addresses that are not HTTPS. Data on your phone is kept in storage that other apps cannot read.</p>
 
-<h2>7. Your choices and rights</h2>
-<p>The address history and the per-app counts start only after you agree. The VPN works even if you refuse. You can turn the history off later in Settings.</p>
-<p>We hold no data from the app about you, so you see, export and delete it directly on your phone. For data held by a DNS provider, please contact that provider. If you write to us, we receive your e-mail address and your message, use them only to answer you, and delete them if you ask.</p>
-<p>Under data protection laws such as the GDPR you may have the right to access, correct, delete or restrict the use of your data, to object, and to withdraw your consent. You can also complain to your data protection authority; in Romania this is ANSPDCP (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
+<h2>8. Your choices and rights</h2>
+<p>The address history and the per-app counts start only after you agree. The VPN works even if you refuse; only the Control Center stays closed: that is where you see the lookups, block names, apps and lists, and let apps bypass the VPN. You can turn the history off later in Settings. The counts, which hold no names, stop only if you clear the app's data in Android settings.</p>
+<p>Apart from the purchase details in section 4, we hold no data about you from the app. You can delete what is on your phone there. The address history and the counts for the last 7 days can be viewed in the Control Center, for each app and for the system. Exporting the addresses, the chart and the log, and viewing days older than today, are part of PRO. For data held by a DNS provider or by Google, please contact them. If you write to us, we receive your e-mail address and your message, use them only to answer you, and delete them if you ask.</p>
+<p>The grounds for using this data: for sending your lookups to the DNS providers, the service you ask for when you turn the VPN on; for purchase details, the purchase itself and our accounting duties; for the technical data sent by Google's payment library and installation check, our legitimate interest in selling PRO and in making sure that people have the genuine app; for your message, your request; for the address history and the per-app counts on your phone, your consent.</p>
+<p>Under data protection laws such as the GDPR you may have the right to access, receive a copy of, correct, delete or restrict the use of your data, to object, and to withdraw your consent. You can also complain to your data protection authority; in Romania this is ANSPDCP (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
 
-<h2>8. This page and future changes</h2>
+<h2>9. This page and future changes</h2>
 <p>This page is hosted on GitHub Pages and sets no cookies of ours; GitHub may record visits as described in its own privacy statement. When this policy changes, we update this page and the date at the top.</p>
 </article>
 
 <article id="ro" lang="ro">
 <h1>Politica de confidențialitate a aplicației DNS Autopilot</h1>
-<p class="meta">Aplicație Android făcută de FMA ELECTROFIX S.R.L. În vigoare de la 23 decembrie 2026.</p>
+<p class="meta">Aplicație Android făcută de FMA ELECTROFIX S.R.L. În vigoare de la 30 decembrie 2026.</p>
 
 <div class="short">
 <ul>
-<li>Aplicația nu are cont, reclame, urmărire statistică, raportare de căderi și nici server propriu. Noi nu primim niciodată numele pe care le caută telefonul tău.</li>
+<li>Aplicația nu are cont, reclame și nici server propriu, iar noi nu te urmărim. Nu primim niciodată numele pe care le caută telefonul tău.</li>
 <li>Ca să găsească un site, telefonul trebuie să întrebe un provider DNS ce adresă are. Aplicația trimite întrebarea, criptată, unui provider DNS public.</li>
+<li>Varianta cu plată, PRO, se cumpără prin Google Play. În aplicație sunt două piese ale lui Google: biblioteca de plată și o verificare că aplicația a fost instalată din Google Play. Amândouă îi pot trimite lui Google date tehnice despre telefon. Aplicația nu le dă niciodată numele pe care le cauți (punctul 4).</li>
 <li>Restul rămâne pe telefon. Istoricul adreselor îl poți opri ori șterge oricând.</li>
 </ul>
 </div>
@@ -121,16 +146,17 @@ article+article{border-top:2px solid var(--line);margin-top:64px;padding-top:8px
 <p>Aplicația DNS Autopilot e făcută de FMA ELECTROFIX S.R.L., firmă înregistrată în România („noi”). Pe Google Play, numele nostru de dezvoltator e ElectroFix. Pentru orice întrebare despre datele tale, scrie-ne la <a href="mailto:bogdanvoda3aap27@gmail.com">bogdanvoda3aap27@gmail.com</a>.</p>
 
 <h2>2. De ce folosește aplicația o conexiune VPN</h2>
-<p>Aplicația folosește serviciul VPN al Androidului ca interogările DNS ale telefonului (numele site-urilor și serviciilor pe care le caută) să treacă prin ea. Așa le poate trimite criptat, poate alege singură un provider rapid și poate bloca numele, aplicațiile și listele alese de tine.</p>
-<p>Prin aplicație trec numai interogările DNS. Paginile, mesajele, parolele și celelalte date nu trec prin ea, iar adresa ta IP nu se schimbă. Aplicațiile pe care alegi să le ocolești folosesc mai departe DNS-ul obișnuit al telefonului.</p>
+<p>Aplicația folosește serviciul VPN al Androidului ca interogările DNS ale telefonului (numele site-urilor și serviciilor pe care le caută) să treacă prin ea. Așa le poate trimite criptat, poate alege singură un provider rapid și poate bloca numele, aplicațiile și listele alese de tine. Fără PRO, numărul de nume și de aplicații pe care le poți bloca e limitat, iar listele lucrează numai cu PRO.</p>
+<p>Prin aplicație trec numai interogările DNS. Paginile, mesajele, parolele și celelalte date nu trec prin ea, iar aplicația nici nu ascunde, nici nu schimbă adresa ta IP. Dacă folosești alt VPN, Androidul îl oprește când îl pornești pe acesta, deci site-urile îți văd din nou adresa IP adevărată.</p>
+<p>Aplicațiile pe care alegi să le ocolești folosesc mai departe DNS-ul obișnuit al telefonului. Unele aplicații își aleg singure rețeaua, de pildă când configurezi un bec ori o cameră. Întrebările lor de acolo nu trec prin DNS Autopilot: nu sunt criptate de aplicație și nu ascultă de blocările tale. Nici aplicațiile care au DNS-ul lor criptat nu trec prin ea. Dacă ai scris un server la „DNS privat”, în setările Androidului, o parte din întrebări merg la serverul acela.</p>
 
 <h2>3. Ce pleacă de pe telefon și cine primește</h2>
 <ul>
 <li><strong>Interogările tale.</strong> Fiecare pleacă la providerul DNS folosit în acel moment. Dacă nu răspunde, aceeași întrebare pleacă o singură dată la alt provider din lista ta. Numele pe care le blochezi nu pleacă.</li>
-<li><strong>Măsurarea vitezei.</strong> Cam la 2 minute (poți schimba) și când se schimbă rețeaua, aplicația întreabă fiecare provider pornit despre trei nume fixe: cloudflare.com, google.com și wikipedia.org. Providerul folosit e verificat și cam la 30 de secunde.</li>
-<li><strong>Un provider adăugat de tine.</strong> Aplicația îi află adresa întrebând unul dintre providerii din fabrică despre numele lui, apoi îl tratează ca pe ceilalți.</li>
+<li><strong>Măsurarea vitezei.</strong> Cât merge VPN-ul, aplicația întreabă fiecare provider pornit despre trei nume publice cunoscute, de pildă wikipedia.org ori un.org. O face la pornire, cam la 2 minute (cu PRO poți schimba) și când se schimbă rețeaua ori lista ta de provideri. Numele vin dintr-o listă de 30, aceeași pe orice telefon, deci nu spun nimic despre tine. Providerul folosit e verificat mai des: cam la 30 de secunde și imediat după o căutare rămasă fără răspuns, uneori împreună cu alții porniți.</li>
+<li><strong>Un provider adăugat de tine.</strong> Aplicația îi află adresa întrebând unul dintre providerii porniți despre numele lui, apoi îl tratează ca pe ceilalți.</li>
 </ul>
-<p>La fiecare cerere, providerul vede numele întrebat, ora și <strong>adresa ta IP</strong>. Din cauza măsurătorilor, fiecare provider pornit îți vede adresa IP, chiar când nu el îți rezolvă interogările. Aplicația nu trimite numele tău, vreun cont, vreun identificator al telefonului și nici ce aplicație a făcut interogarea.</p>
+<p>La fiecare cerere, providerul vede numele întrebat și felul întrebării, ora, <strong>adresa ta IP</strong> și numele și versiunea bibliotecii de rețea folosite de aplicație, aceleași pentru toată lumea. Din cauza măsurătorilor, fiecare provider pornit îți vede adresa IP, chiar când nu el îți rezolvă interogările. Aplicația nu adaugă numele tău, vreun cont, vreun identificator al telefonului și nici ce aplicație a făcut interogarea. Dacă adresa unui provider adăugat de tine are în ea un cod personal, providerul acela te poate recunoaște după el.</p>
 <p>Providerii sunt firme și organizații independente. Pot prelucra date și în afara țării tale, inclusiv în afara Spațiului Economic European. Ce păstrează și cât timp scrie în politicile lor:</p>
 <div class="wrap"><table>
 <tr><th>Providerul</th><th>Politica lui</th></tr>
@@ -140,41 +166,56 @@ article+article{border-top:2px solid var(--line);margin-top:64px;padding-top:8px
 <tr><td>Control D</td><td><a href="https://controld.com/privacy">controld.com/privacy</a></td></tr>
 <tr><td>Un provider adăugat de tine</td><td>Politica providerului ales de tine</td></tr>
 </table></div>
-<p>Poți opri din aplicație orice provider, cât timp rămân doi porniți. Un provider oprit nu mai e întrebat nimic. Nu îți vindem datele și nu le trimitem nimănui altcuiva.</p>
+<p>Poți opri din aplicație orice provider, cât timp rămân doi porniți. Un provider oprit nu mai e întrebat nimic. Nu îți vindem datele. În afară de providerii aceștia și de Google (punctul 4), aplicația nu trimite singură nimic nimănui.</p>
 
-<h2>4. Ce se păstrează pe telefon</h2>
-<p>Datele acestea stau în spațiul privat al aplicației. Pleacă de pe telefon numai dacă le exporți tu.</p>
-<div class="wrap"><table>
-<tr><th>Ce</th><th>Cât timp</th><th>Cum le ștergi</th></tr>
-<tr><td><strong>Istoricul adreselor:</strong> ora, numele căutat, aplicația care a întrebat, rezultatul și țara răspunsului. Numai după acordul tău.</td><td>7 zile</td><td>Din Setări: îl golești ori oprești „Ține istoricul adreselor”</td></tr>
-<tr><td><strong>Copia ultimului tău export</strong> al istoricului</td><td>Cel mult 7 zile, ori până la exportul următor</td><td>Odată cu istoricul adreselor</td></tr>
-<tr><td><strong>Numărătoarea pe aplicație:</strong> câte interogări a făcut fiecare aplicație, câte au picat, câte au fost blocate și cât au durat, fără nume. Numai după acordul tău.</td><td>7 zile</td><td>Nu are un buton separat în aplicație; se șterge cu „Șterge datele” din setările Android</td></tr>
-<tr><td><strong>Alegerile tale:</strong> numele blocate (cu aplicația din care le-ai blocat), aplicațiile blocate și ocolite, listele, providerii adăugați</td><td>Până le scoți tu</td><td>Pe fiecare, din aplicație</td></tr>
-<tr><td><strong>Măsurătorile:</strong> ora, tipul rețelei (Wi-Fi ori mobil), providerul și milisecundele</td><td>1, 3 ori 7 zile, cum alegi</td><td>Alegând mai puține zile, din Setări</td></tr>
-<tr><td><strong>Jurnalul comutărilor:</strong> când și de ce s-a schimbat providerul</td><td>Ultimele 20 până la 500 de rânduri, cum alegi</td><td>Alegând mai puține rânduri, din Setări</td></tr>
-<tr><td><strong>Setările și scorurile providerilor</strong></td><td>Până dezinstalezi aplicația</td><td>Cu „Șterge datele” din setările Android</td></tr>
-</table></div>
-<p>Lista Live a interogărilor stă numai în memorie, cât ecranul e deschis, și nu se scrie în niciun fișier. Datele vechi se șterg când rulează aplicația; dacă nu o mai folosești, se șterg la următoarea ei pornire. Dezinstalarea șterge tot. Copia Android în cloud e oprită pentru aplicația asta.</p>
-
-<h2>5. Permisiunile</h2>
+<h2>4. Google Play: cumpărături, verificarea instalării și statistici</h2>
+<p>Aplicația merge și fără plată. PRO e la alegere și se cumpără prin Google Play, ca abonament ori printr-o singură plată.</p>
 <ul>
-<li><strong>Internet și starea rețelei:</strong> ca să întrebe providerii DNS și să afle când se schimbă rețeaua.</li>
-<li><strong>Conexiunea VPN:</strong> explicată la punctul 2. Androidul îți cere acordul.</li>
-<li><strong>Serviciu de prim-plan și notificări:</strong> ca să meargă cu ecranul stins și să vezi că e pornită.</li>
-<li><strong>Pornirea odată cu telefonul:</strong> ca să revină dacă o lăsaseși pornită.</li>
-<li><strong>Lista aplicațiilor instalate:</strong> ca să-ți arate numele aplicației lângă fiecare interogare și ca să poți alege ce blochezi ori ocolești. Lista nu se salvează, în afară de aplicațiile alese de tine, și nu pleacă de pe telefon.</li>
-<li><strong>Acces la datele de utilizare (opțional):</strong> ca să-ți arate cât trafic a făcut fiecare aplicație. Îl dai separat, din setările Android; aplicația merge și fără el.</li>
+<li><strong>Plata.</strong> O face Google Play, după condițiile lui și după <a href="https://policies.google.com/privacy?hl=ro">politica lui de confidențialitate</a>. Aplicația nu vede niciodată cardul ori alte date de plată.</li>
+<li><strong>Ce află aplicația.</strong> Întreabă Google Play dacă ai PRO și dacă o plată așteaptă ori a căzut: când deschizi aplicația ori ecranul PRO, când pornește VPN-ul și, dacă ai ori ai avut PRO, de obicei o dată pe zi (din oră în oră, cât Google Play nu îl confirmă). După o cumpărare, îi confirmă lui Google Play că a primit-o. Pe telefon ține numai răspunsul despre PRO (punctul 5) și nu îl trimite nicăieri.</li>
+<li><strong>Ce trimite biblioteca de plată a lui Google.</strong> Biblioteca pornește când deschizi aplicația și de fiecare dată când pornește VPN-ul, chiar dacă nu cumperi nimic. Îi poate trimite lui Google date tehnice despre telefon și despre cum merge ea însăși: de pildă modelul telefonului, versiunea Android, felul rețelei, țara, limba și operatorul de telefonie. Ține aceste date tehnice într-un fișier al ei, pe telefon, și le poate trimite și mai târziu, chiar cu aplicația închisă și VPN-ul oprit. Aplicația nu-i dă niciodată numele pe care le cauți.</li>
+<li><strong>Verificarea instalării, făcută de Google.</strong> Google Play adaugă în aplicație o verificare că a fost instalată din Google Play. Dacă nu, ți se cere să o iei de acolo. Verificarea rulează pe telefon și are nevoie din când în când de internet. Îi poate trimite lui Google date tehnice despre telefon și despre cum merge ea însăși. Aplicația nu-i dă niciodată numele pe care le cauți.</li>
+<li><strong>Ce vedem noi despre o cumpărătură.</strong> Google Play ne arată numărul comenzii, produsul, prețul, data și țara, iar pentru unele țări și regiunea și codul poștal. Nu ne arată cardul. Dacă ne scrii despre o cumpărătură, o putem găsi după numărul comenzii ori după adresa de e-mail a contului tău Google. Folosim datele acestea numai pentru rambursări, ca să-ți răspundem și pentru contabilitate, și le ținem cât cere legea contabilității.</li>
+<li><strong>Statistici.</strong> Google Play ne arată totaluri, de pildă pe câte telefoane e aplicația. De pe telefoanele care au permis asta în Android, ne poate arăta și statistici despre căderi și înghețări. Aplicația însăși nu le adună și nu le trimite.</li>
 </ul>
 
-<h2>6. Securitatea</h2>
+<h2>5. Ce se păstrează pe telefon</h2>
+<p>Datele acestea stau în spațiul privat al aplicației și nu pleacă de pe telefon decât dacă le exporți tu (exportul adreselor, al graficului și al jurnalului e la PRO). Dacă folosești „Copiază numele”, numele acela ajunge în memoria de copiere a telefonului, unde îl pot citi tastatura și aplicația pe care o deschizi după aceea.</p>
+<div class="wrap rows"><table>
+<tr><th>Ce</th><th>Cât timp</th><th>Cum le ștergi</th></tr>
+<tr><td><strong>Istoricul adreselor:</strong> ora, numele căutat, felul întrebării (de pildă pentru o adresă IPv4 ori IPv6), aplicația care a întrebat, rezultatul și țara răspunsului. Intră și căutările din fereastra privată a browserului. Numai după acordul tău.</td><td data-l="Cât timp">7 zile, apoi se șterg câte o zi (cu VPN-ul pornit, cel târziu a doua zi; cu VPN-ul oprit, cel târziu când îl pornești din nou). Fără PRO, cifrele și adresele se văd numai pentru ziua de azi; celelalte zile rămân pe telefon până se șterg</td><td data-l="Cum le ștergi">Din Setări: îl golești ori oprești „Ține istoricul adreselor”</td></tr>
+<tr><td><strong>Copia ultimului tău export</strong> al istoricului</td><td data-l="Cât timp">Cel mult 7 zile, ori până la exportul următor</td><td data-l="Cum le ștergi">Odată cu istoricul adreselor</td></tr>
+<tr><td><strong>Numărătoarea pe aplicație:</strong> câte interogări a făcut fiecare aplicație, câte au picat, câte au fost blocate și cât au durat, fără nume. Numai după acordul tău.</td><td data-l="Cât timp">7 zile, apoi se șterg câte o zi (cu VPN-ul pornit, cel târziu a doua zi; cu VPN-ul oprit, cel târziu când îl pornești din nou). Fără PRO, cifrele și adresele se văd numai pentru ziua de azi; celelalte zile rămân pe telefon până se șterg</td><td data-l="Cum le ștergi">Nu are un buton separat în aplicație; se șterge odată cu datele aplicației, din setările Android</td></tr>
+<tr><td><strong>Alegerile tale:</strong> numele blocate (cu aplicația din care le-ai blocat), aplicațiile blocate și ocolite, toate cu momentul în care le-ai adăugat; listele, providerii adăugați</td><td data-l="Cât timp">Până le scoți tu</td><td data-l="Cum le ștergi">Pe fiecare, din aplicație</td></tr>
+<tr><td><strong>Măsurătorile:</strong> ora, tipul rețelei (Wi-Fi ori mobil), providerul și milisecundele</td><td data-l="Cât timp">1, 3 ori 7 zile întregi, cum alegi (7, dacă nu alegi), plus ziua de azi. Fără PRO, graficul arată cel mult 24 de ore</td><td data-l="Cum le ștergi">Alegând mai puține zile, din Setări (rămân ultima zi întreagă și ziua de azi), ori ștergând datele aplicației din setările Android</td></tr>
+<tr><td><strong>Jurnalul comutărilor:</strong> când și de ce s-a schimbat providerul, de la care la care, și câștigul în milisecunde</td><td data-l="Cât timp">Ultimele 20 de rânduri; cu PRO, până la 500, cum alegi. Dacă PRO se încheie, aplicația arată numai ultimele 20; celelalte rămân pe telefon până alegi mai puține, din Setări</td><td data-l="Cum le ștergi">Alegând mai puține rânduri, din Setări, dacă ții mai mult de 20 (ultimele 20 rămân), ori ștergând datele aplicației din setările Android</td></tr>
+<tr><td><strong>PRO:</strong> dacă îl ai, ce plan e, când l-ai cumpărat, dacă l-ai anulat, când l-a confirmat ori l-a refuzat Google Play, ce ți-a spus deja aplicația despre el și un cod scurt calculat din cumpărătură, din care ea nu se poate afla. Nici contul, nici chitanța, nici prețul. Dacă folosești un cod de acces: un cod calculat din el și momentul în care l-ai scris</td><td data-l="Cât timp">Până dezinstalezi aplicația</td><td data-l="Cum le ștergi">Ștergând datele aplicației din setările Android</td></tr>
+<tr><td><strong>Setările și scorurile providerilor</strong></td><td data-l="Cât timp">Până dezinstalezi aplicația</td><td data-l="Cum le ștergi">Ștergând datele aplicației din setările Android</td></tr>
+</table></div>
+<p>Lista Live a interogărilor stă numai în memorie, cât ecranul e deschis, și nu se scrie în niciun fișier. Datele vechi se șterg cât rulează aplicația. Dacă nu o mai folosești, zilele trecute de termen se șterg mai târziu: din istoricul adreselor și din numărătoare la următoarea pornire a aplicației, iar din măsurători când pornești din nou VPN-ul. Dezinstalarea șterge tot ce ține aplicația; fișierele exportate rămân unde le-ai salvat ori trimis. Copia Android în cloud e oprită pentru aplicația asta, iar datele ei nu trec pe un telefon nou.</p>
+
+<h2>6. Permisiunile</h2>
+<ul>
+<li><strong>Internet și starea rețelei:</strong> ca să întrebe providerii DNS și să afle când se schimbă rețeaua. Internetul îl folosesc și biblioteca de plată și verificarea instalării, ale lui Google (punctul 4).</li>
+<li><strong>Conexiunea VPN:</strong> explicată la punctul 2. Androidul îți cere acordul.</li>
+<li><strong>Serviciu de prim-plan și notificări:</strong> ca să meargă cu ecranul stins, să vezi că e pornită și să-ți spună când ceva cere atenția ta.</li>
+<li><strong>Pornirea odată cu telefonul:</strong> ca să revină, dacă o lăsaseși pornită, după repornirea telefonului ori după o actualizare. Poate reveni singură și dacă o închide Androidul.</li>
+<li><strong>Lista aplicațiilor instalate:</strong> ca să-ți arate numele aplicației lângă fiecare interogare și ca să poți alege ce blochezi ori ocolești. Lista însăși nu se salvează și nu pleacă de pe telefon. Aplicația ține numai aplicațiile alese de tine, aplicația din care ai blocat un nume și, după acordul tău, ce aplicație a făcut fiecare interogare (punctul 5). Pe Android 10 telefonul de multe ori nu spune ce aplicație a întrebat: aplicațiile nu se pot bloca, iar multe căutări se trec la sistem.</li>
+<li><strong>Acces la datele de utilizare (opțional):</strong> ca să-ți arate cât trafic a făcut fiecare aplicație. Îl dai separat, din setările Android; aplicația merge și fără el. Cifrele se arată numai pe ecran: nu se salvează și nu pleacă de pe telefon.</li>
+<li><strong>Google Play:</strong> ca să poți cumpăra PRO, ca aplicația să afle dacă îl ai și ca verificarea lui Google să întrebe dacă aplicația a fost instalată de acolo.</li>
+</ul>
+<p>Aplicația nu îți cere locația. Notele ei de licență numesc o bibliotecă de localizare a lui Google, fiindcă o trece pe listă biblioteca de plată, dar codul ei nu e în aplicație.</p>
+
+<h2>7. Securitatea</h2>
 <p>Toate cererile către providerii DNS pleacă prin HTTPS. Aplicația refuză adresele de provider care nu sunt HTTPS. Datele de pe telefon stau într-un spațiu pe care alte aplicații nu îl pot citi.</p>
 
-<h2>7. Alegerile și drepturile tale</h2>
-<p>Istoricul adreselor și numărătoarea pe aplicație pornesc numai după acordul tău. VPN-ul merge și dacă refuzi. Istoricul îl poți opri și mai târziu, din Setări.</p>
-<p>Noi nu ținem nicio dată despre tine din aplicație, așa că o vezi, o exporți și o ștergi direct pe telefon. Pentru datele ținute de un provider DNS, te adresezi lui. Dacă ne scrii, primim adresa ta de e-mail și mesajul, le folosim numai ca să-ți răspundem și le ștergem dacă ne ceri.</p>
-<p>După legile despre protecția datelor, cum e GDPR, poți avea dreptul să-ți vezi, corectezi, ștergi ori limitezi datele, să te opui și să-ți retragi acordul. Te poți plânge și autorității pentru protecția datelor; în România e ANSPDCP (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
+<h2>8. Alegerile și drepturile tale</h2>
+<p>Istoricul adreselor și numărătoarea pe aplicație pornesc numai după acordul tău. VPN-ul merge și dacă refuzi; rămâne închis numai Centrul de Control: acolo vezi căutările, blochezi nume, aplicații și liste și lași aplicații să ocolească VPN-ul. Istoricul îl poți opri și mai târziu, din Setări. Numărătoarea, care nu are nume, se oprește numai dacă ștergi datele aplicației din setările Android.</p>
+<p>În afară de datele despre cumpărături de la punctul 4, noi nu ținem nicio dată despre tine din aplicație. Ce e pe telefon poți șterge acolo. Istoricul adreselor și numărătoarea din ultimele 7 zile se văd în Centrul de Control, la fiecare aplicație și la sistem. Exportul adreselor, al graficului și al jurnalului, ca și zilele mai vechi decât azi, sunt la PRO. Pentru datele ținute de un provider DNS ori de Google, te adresezi lor. Dacă ne scrii, primim adresa ta de e-mail și mesajul, le folosim numai ca să-ți răspundem și le ștergem dacă ne ceri.</p>
+<p>Temeiul folosirii datelor: pentru trimiterea interogărilor la providerii DNS, serviciul pe care îl ceri când pornești VPN-ul; pentru datele despre cumpărături, cumpărarea însăși și obligațiile noastre de contabilitate; pentru datele tehnice trimise de biblioteca de plată și de verificarea instalării, interesul nostru legitim de a vinde PRO și de a ști că oamenii au aplicația adevărată; pentru mesajul tău, cererea ta; pentru istoricul adreselor și numărătoarea de pe telefon, acordul tău.</p>
+<p>După legile despre protecția datelor, cum e GDPR, poți avea dreptul să-ți vezi datele și să primești o copie a lor, să le corectezi, să le ștergi ori să le limitezi folosirea, să te opui și să-ți retragi acordul. Te poți plânge și autorității pentru protecția datelor; în România e ANSPDCP (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
 
-<h2>8. Pagina asta și schimbările ei</h2>
+<h2>9. Pagina asta și schimbările ei</h2>
 <p>Pagina e găzduită de GitHub Pages și nu pune cookie-uri din partea noastră; GitHub poate înregistra vizitele, cum scrie în politica lui. Când politica se schimbă, actualizăm pagina și data de sus.</p>
 </article>
 </main>
